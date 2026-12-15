@@ -39,8 +39,8 @@ export function t(key, vars) {
   if (value == null) return key;
 
   const base = typeof value === 'string' ? value : String(value);
-  if (!vars) return base;
-  return base.replace(/\{(\w+)\}/g, (_, name) => (vars[name] != null ? String(vars[name]) : ''));
+  const all = { year: new Date().getFullYear(), ...vars };
+  return base.replace(/\{(\w+)\}/g, (_, name) => (all[name] != null ? String(all[name]) : ''));
 }
 
 /** Parsea "placeholder:contact.phName;aria-label:x|{n}=2" → listado estructurado. */
