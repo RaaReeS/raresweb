@@ -77,6 +77,7 @@ function localFallback() {
   return projects.map((p, index) => ({
     name: p.title,
     html_url: p.repo,
+    homepage: p.demo,
     description: p.short[getLang() === 'en' ? 'en' : 'es'],
     language: index === 0 ? 'Python' : 'PHP',
     stargazers_count: 0,
@@ -86,6 +87,15 @@ function localFallback() {
 }
 
 /* ---------- render ---------- */
+
+/* Botón de demo: solo si el repo tiene "homepage" (web/demo) http(s). */
+function demoLinkHTML(repo) {
+  const url = String(repo.homepage || '').trim();
+  if (!/^https?:\/\//i.test(url)) return '';
+  return `<a class="repo-card__demo" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>${t('projects.viewDemo')}
+        </a>`;
+}
 
 function repoCardHTML(repo) {
   const dateFmt = new Intl.DateTimeFormat(getLang() === 'en' ? 'en-GB' : 'es-ES', {
@@ -108,6 +118,7 @@ function repoCardHTML(repo) {
       </div>
       <p class="repo-card__desc">${escapeHTML(repo.description || '—')}</p>
       <div class="repo-card__meta">
+        ${demoLinkHTML(repo)}
         <span class="repo-card__lang" style="--lang-color: ${LANG_COLORS[repo.language] || 'var(--faint)'}">
           ${repo.language || '—'}
         </span>

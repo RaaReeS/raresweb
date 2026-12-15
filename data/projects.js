@@ -67,7 +67,7 @@ export const projects = [
     tech: ['Python / Java', 'HTML5', 'CSS3', 'MySQL', 'Git / GitHub'],
     accent: 'indigo',
     image: null,
-    demo: null,
+    demo: 'https://premiumtradee.web.app',
     repo: 'https://github.com/RaaReeS/PremiumTrade',
     short: {
       es: 'Sistema de gestión de inventario y compraventas con arquitectura orientada a datos, autenticación de usuarios y registro de operaciones.',
