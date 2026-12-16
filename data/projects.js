@@ -21,16 +21,16 @@ export const SITE = {
 
 export const projects = [
   {
-    id: 'safebite',
-    title: 'SafeBite',
-    monogram: 'SB',
+    id: 'okybite',
+    title: 'OkyBite',
+    monogram: 'OB',
     hash: 'c91e4b7',
     snippet: 'filter: allergens · menu: qr · db: rls',
     tech: ['TypeScript', 'Next.js', 'React Native / Expo', 'Supabase / PostgreSQL', 'pnpm + Turborepo'],
     accent: 'indigo',
     image: null,
-    demo: 'https://safebitee.vercel.app',
-    repo: 'https://github.com/RaaReeS/SafeBite',
+    demo: 'https://okybite.vercel.app',
+    repo: 'https://github.com/RaaReeS/OkyBite',
     short: {
       es: 'Plataforma para personas con alergias e intolerancias que quieren comer fuera de casa: cartas con alérgenos por QR, perfiles de familia y escaneo de productos.',
       en: 'Platform for people with allergies and intolerances who want to eat out: allergen menus via QR, family profiles and packaged-product scanning.',
