@@ -103,7 +103,7 @@ export const projects = [
     tech: ['Java / PHP', 'JavaScript', 'HTML5', 'CSS3', 'MySQL'],
     accent: 'cyan',
     image: null,
-    demo: null,
+    demo: 'https://cineveerse.vercel.app/',
     repo: 'https://github.com/RaaReeS/CineVerse',
     short: {
       es: 'Aplicación web para explorar y gestionar contenido cinematográfico: catálogo dinámico con filtrado, fichas de película y gestión de usuarios.',
