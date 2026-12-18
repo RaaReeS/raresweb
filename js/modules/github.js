@@ -41,6 +41,8 @@ function readCache() {
     if (!raw) return null;
     const cache = JSON.parse(raw);
     if (!cache || !Array.isArray(cache.items)) return null;
+    // Por si la caché se guardó antes de excluir el repo del perfil.
+    cache.items = cache.items.filter((repo) => !isProfileRepo(repo));
     return cache;
   } catch {
     return null;
@@ -55,6 +57,11 @@ function writeCache(items) {
 
 const cacheIsFresh = (cache) => cache && Date.now() - cache.ts < CACHE_TTL;
 
+/* El repo con el nombre del usuario es el del README de perfil de GitHub:
+   no es un proyecto, por eso no se muestra entre los repos públicos. */
+const isProfileRepo = (repo) =>
+  String(repo.name || '').toLowerCase() === SITE.GITHUB_USER.toLowerCase();
+
 /* ---------- fetch ---------- */
 
 async function fetchRepos(signal) {
@@ -65,9 +72,9 @@ async function fetchRepos(signal) {
   if (!response.ok) throw new Error(`GitHub API ${response.status}`);
 
   const raw = await response.json();
-  // Descartamos forks y ordenamos por más recientes
+  // Descartamos forks, archivados y el repo del README de perfil; ordenamos por más recientes
   return raw
-    .filter((repo) => !repo.fork && !repo.archived)
+    .filter((repo) => !repo.fork && !repo.archived && !isProfileRepo(repo))
     .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
 }
 
